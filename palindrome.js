@@ -5,6 +5,14 @@
 
         constructor(word) {
             this.#word = word;
+
+             if (typeof this.#word !== "string") {
+                throw new Error ("The word must be a string");
+            }
+
+            if (this.#word === "") {
+                throw new Error ("The word cannot be empty")
+            }
         }
 
         #wordLowerCase() {
@@ -28,6 +36,23 @@
             }
     }
 }
+
+const wordToEvaluate = "taco cat";
+
+    try { const palindromeResult = new Palindrome(wordToEvaluate);
+            if (palindromeResult.isPalindrome()=== true) {
+        console.log("The word/phrase '" + wordToEvaluate+ "' is a palindrome.");
+
+    }
+
+    else {
+        console.log("The word/phase '" + wordToEvaluate + "' is not a palindrome.");
+    }
+        
+    }
+     catch (error) {
+        console.log("Caught an error: ", error.message);
+     }
 
 
 
